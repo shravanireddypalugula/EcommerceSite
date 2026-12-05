@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - ShopNest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">Shop<span>Nest</span></a>
+        </div>
+
+        <!-- Search: sends the words to index.html?search=... -->
+        <form class="search-bar" action="index.html" method="get">
+            <select name="category">
+                <option value="">All</option>
+                <option value="mobiles">Mobiles</option>
+                <option value="laptops">Laptops</option>
+                <option value="headphones">Headphones</option>
+                <option value="fashion">Fashion</option>
+                <option value="books">Books</option>
+                <option value="home">Home & Kitchen</option>
+                <option value="sports">Sports</option>
+                <option value="toys">Toys</option>
+            </select>
+            <input type="text" name="search" placeholder="Search for products...">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="header-right">
+            <a href="login.html" class="header-link" id="account-link">
+                <small id="greeting">Hello, Sign in</small>
+                <strong>Account</strong>
+            </a>
+            <a href="contact.html" class="header-link">
+                <small>Returns</small>
+                <strong>&amp; Orders</strong>
+            </a>
+            <a href="cart.html" class="cart" id="cart-button">
+                🛒 <span class="cart-count" id="cart-count">0</span> Cart
+            </a>
+        </div>
+    </header>
+
+    <!-- Navigation bar under the header -->
+    <nav class="navbar">
+        <a href="index.html">All Products</a>
+        <a href="index.html?tag=deals" data-tag-link="deals">Today's Deals</a>
+        <a href="index.html?tag=bestseller" data-tag-link="bestseller">Best Sellers</a>
+        <a href="index.html?tag=new" data-tag-link="new">New Releases</a>
+        <a href="contact.html">Customer Service</a>
+        <a href="about.html">About Us</a>
+    </nav>
+
+    <!-- ===================== CART ===================== -->
+    <div class="page">
+        <h1>Shopping Cart</h1>
+        <p class="page-intro" id="cart-subtitle"></p>
+
+        <div class="cart-layout">
+            <!-- Cart items are added here by script.js -->
+            <div class="cart-items" id="cart-items"></div>
+
+            <aside class="cart-summary" id="cart-summary">
+                <h2>Order Summary</h2>
+                <p class="summary-row"><span>Items (<span id="summary-count">0</span>)</span><span id="summary-subtotal">$0.00</span></p>
+                <p class="summary-row"><span>Delivery</span><span class="free">FREE</span></p>
+                <p class="summary-row"><span>Tax (8%)</span><span id="summary-tax">$0.00</span></p>
+                <p class="summary-row total"><span>Order Total</span><span id="summary-total">$0.00</span></p>
+                <button class="btn btn-full btn-buy" id="checkout">Proceed to Checkout</button>
+                <a href="index.html" class="btn btn-light btn-full">Continue Shopping</a>
+            </aside>
+        </div>
+
+        <!-- Shown when the cart is empty -->
+        <div class="no-results" id="cart-empty">
+            <p>🛒 Your cart is empty.</p>
+            <a href="index.html" class="btn">Start shopping</a>
+        </div>
+
+        <!-- Shown after placing an order -->
+        <div class="form-success hidden" id="order-success"></div>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <a href="#" class="back-to-top">Back to top</a>
+
+        <div class="footer-links">
+            <div>
+                <h4>Get to Know Us</h4>
+                <a href="about.html">About Us</a>
+                <a href="about.html#careers">Careers</a>
+                <a href="about.html#press">Press Releases</a>
+            </div>
+            <div>
+                <h4>Shop with Us</h4>
+                <a href="index.html?tag=deals">Today's Deals</a>
+                <a href="index.html?tag=bestseller">Best Sellers</a>
+                <a href="index.html?tag=new">New Releases</a>
+            </div>
+            <div>
+                <h4>Let Us Help You</h4>
+                <a href="login.html">Your Account</a>
+                <a href="contact.html">Returns Centre</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <h4>Connect with Us</h4>
+                <!-- target="_blank" opens the link in a new tab -->
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">📷 Instagram</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener">📘 Facebook</a>
+                <a href="https://x.com/" target="_blank" rel="noopener">🐦 Twitter / X</a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 ShopNest. All rights reserved.</p>
+            <p>Designed by Shravani Reddy</p>
+        </div>
+    </footer>
+
+    <!-- Small pop-up message (used for "Added to cart" etc.) -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

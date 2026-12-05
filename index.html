@@ -40,7 +40,7 @@
                 <small>Returns</small>
                 <strong>&amp; Orders</strong>
             </a>
-            <a href="#" class="cart" id="cart-button">
+            <a href="cart.html" class="cart" id="cart-button">
                 🛒 <span class="cart-count" id="cart-count">0</span> Cart
             </a>
         </div>
@@ -95,8 +95,12 @@
             <p class="result-count" id="result-count"></p>
 
             <!-- Product 1 -->
-            <div class="product" data-category="mobiles" data-price="299.99" data-tags="deals bestseller">
-                <div class="product-image">📱</div>
+            <div class="product" data-id="smartphone-x12" data-category="mobiles" data-price="299.99" data-tags="deals bestseller" data-image="images/smartphone-x12.jpg" data-emoji="📱">
+                <div class="product-image">
+                    <span class="emoji">📱</span>
+                    <!-- Put a photo named smartphone-x12.jpg in the images folder and it shows here -->
+                    <img src="images/smartphone-x12.jpg" alt="Smartphone X12 (128 GB, Midnight Blue)" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Smartphone X12 (128 GB, Midnight Blue)</h3>
                     <p class="rating">★★★★☆ <span>(2,341 reviews)</span></p>
@@ -108,8 +112,12 @@
                 </div>
             </div>
             <!-- Product 2 -->
-            <div class="product" data-category="mobiles" data-price="549.00" data-tags="new">
-                <div class="product-image">📲</div>
+            <div class="product" data-id="nova-5g-phone" data-category="mobiles" data-price="549.00" data-tags="new" data-image="images/nova-5g-phone.jpg" data-emoji="📲">
+                <div class="product-image">
+                    <span class="emoji">📲</span>
+                    <!-- Put a photo named nova-5g-phone.jpg in the images folder and it shows here -->
+                    <img src="images/nova-5g-phone.jpg" alt="Nova 5G Phone (256 GB, Silver)" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Nova 5G Phone (256 GB, Silver)</h3>
                     <p class="rating">★★★★★ <span>(812 reviews)</span></p>
@@ -121,8 +129,12 @@
                 </div>
             </div>
             <!-- Product 3 -->
-            <div class="product" data-category="laptops" data-price="849.00" data-tags="bestseller">
-                <div class="product-image">💻</div>
+            <div class="product" data-id="ultrabook-pro" data-category="laptops" data-price="849.00" data-tags="bestseller" data-image="images/ultrabook-pro.jpg" data-emoji="💻">
+                <div class="product-image">
+                    <span class="emoji">💻</span>
+                    <!-- Put a photo named ultrabook-pro.jpg in the images folder and it shows here -->
+                    <img src="images/ultrabook-pro.jpg" alt="UltraBook Pro 14&quot; Laptop (16 GB RAM, 512 GB SSD)" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>UltraBook Pro 14" Laptop (16 GB RAM, 512 GB SSD)</h3>
                     <p class="rating">★★★★★ <span>(1,087 reviews)</span></p>
@@ -134,8 +146,12 @@
                 </div>
             </div>
             <!-- Product 4 -->
-            <div class="product" data-category="laptops" data-price="1199.00" data-tags="deals">
-                <div class="product-image">🖥️</div>
+            <div class="product" data-id="gaming-laptop" data-category="laptops" data-price="1199.00" data-tags="deals" data-image="images/gaming-laptop.jpg" data-emoji="🖥️">
+                <div class="product-image">
+                    <span class="emoji">🖥️</span>
+                    <!-- Put a photo named gaming-laptop.jpg in the images folder and it shows here -->
+                    <img src="images/gaming-laptop.jpg" alt="Gaming Laptop G15 (RTX Graphics, 1 TB SSD)" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Gaming Laptop G15 (RTX Graphics, 1 TB SSD)</h3>
                     <p class="rating">★★★★☆ <span>(634 reviews)</span></p>
@@ -147,8 +163,12 @@
                 </div>
             </div>
             <!-- Product 5 -->
-            <div class="product" data-category="headphones" data-price="79.99" data-tags="deals bestseller">
-                <div class="product-image">🎧</div>
+            <div class="product" data-id="headphones" data-category="headphones" data-price="79.99" data-tags="deals bestseller" data-image="images/headphones.jpg" data-emoji="🎧">
+                <div class="product-image">
+                    <span class="emoji">🎧</span>
+                    <!-- Put a photo named headphones.jpg in the images folder and it shows here -->
+                    <img src="images/headphones.jpg" alt="Wireless Noise-Cancelling Headphones" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Wireless Noise-Cancelling Headphones</h3>
                     <p class="rating">★★★★☆ <span>(5,912 reviews)</span></p>
@@ -160,8 +180,12 @@
                 </div>
             </div>
             <!-- Product 6 -->
-            <div class="product" data-category="headphones" data-price="39.99" data-tags="new">
-                <div class="product-image">🎵</div>
+            <div class="product" data-id="earbuds" data-category="headphones" data-price="39.99" data-tags="new" data-image="images/earbuds.jpg" data-emoji="🎵">
+                <div class="product-image">
+                    <span class="emoji">🎵</span>
+                    <!-- Put a photo named earbuds.jpg in the images folder and it shows here -->
+                    <img src="images/earbuds.jpg" alt="True Wireless Earbuds with Charging Case" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>True Wireless Earbuds with Charging Case</h3>
                     <p class="rating">★★★★☆ <span>(3,205 reviews)</span></p>
@@ -173,8 +197,12 @@
                 </div>
             </div>
             <!-- Product 7 -->
-            <div class="product" data-category="fashion" data-price="24.99" data-tags="bestseller">
-                <div class="product-image">👔</div>
+            <div class="product" data-id="mens-shirt" data-category="fashion" data-price="24.99" data-tags="bestseller" data-image="images/mens-shirt.jpg" data-emoji="👔">
+                <div class="product-image">
+                    <span class="emoji">👔</span>
+                    <!-- Put a photo named mens-shirt.jpg in the images folder and it shows here -->
+                    <img src="images/mens-shirt.jpg" alt="Men&#x27;s Slim Fit Cotton Shirt" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Men's Slim Fit Cotton Shirt</h3>
                     <p class="rating">★★★★☆ <span>(1,450 reviews)</span></p>
@@ -186,8 +214,12 @@
                 </div>
             </div>
             <!-- Product 8 -->
-            <div class="product" data-category="fashion" data-price="59.99" data-tags="deals">
-                <div class="product-image">👟</div>
+            <div class="product" data-id="running-shoes" data-category="fashion" data-price="59.99" data-tags="deals" data-image="images/running-shoes.jpg" data-emoji="👟">
+                <div class="product-image">
+                    <span class="emoji">👟</span>
+                    <!-- Put a photo named running-shoes.jpg in the images folder and it shows here -->
+                    <img src="images/running-shoes.jpg" alt="Women&#x27;s Lightweight Running Shoes" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Women's Lightweight Running Shoes</h3>
                     <p class="rating">★★★★★ <span>(2,078 reviews)</span></p>
@@ -199,8 +231,12 @@
                 </div>
             </div>
             <!-- Product 9 -->
-            <div class="product" data-category="books" data-price="34.99" data-tags="bestseller">
-                <div class="product-image">📘</div>
+            <div class="product" data-id="head-first-java" data-category="books" data-price="34.99" data-tags="bestseller" data-image="images/head-first-java.jpg" data-emoji="📘">
+                <div class="product-image">
+                    <span class="emoji">📘</span>
+                    <!-- Put a photo named head-first-java.jpg in the images folder and it shows here -->
+                    <img src="images/head-first-java.jpg" alt="Head First Java (3rd Edition)" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Head First Java (3rd Edition)</h3>
                     <p class="rating">★★★★★ <span>(4,512 reviews)</span></p>
@@ -212,8 +248,12 @@
                 </div>
             </div>
             <!-- Product 10 -->
-            <div class="product" data-category="books" data-price="29.99" data-tags="new">
-                <div class="product-image">📗</div>
+            <div class="product" data-id="clean-code" data-category="books" data-price="29.99" data-tags="new" data-image="images/clean-code.jpg" data-emoji="📗">
+                <div class="product-image">
+                    <span class="emoji">📗</span>
+                    <!-- Put a photo named clean-code.jpg in the images folder and it shows here -->
+                    <img src="images/clean-code.jpg" alt="Clean Code: A Handbook of Agile Software" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Clean Code: A Handbook of Agile Software</h3>
                     <p class="rating">★★★★★ <span>(3,876 reviews)</span></p>
@@ -225,8 +265,12 @@
                 </div>
             </div>
             <!-- Product 11 -->
-            <div class="product" data-category="home" data-price="69.99" data-tags="deals">
-                <div class="product-image">🍳</div>
+            <div class="product" data-id="cookware-set" data-category="home" data-price="69.99" data-tags="deals" data-image="images/cookware-set.jpg" data-emoji="🍳">
+                <div class="product-image">
+                    <span class="emoji">🍳</span>
+                    <!-- Put a photo named cookware-set.jpg in the images folder and it shows here -->
+                    <img src="images/cookware-set.jpg" alt="Non-Stick Cookware Set (10 Pieces)" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Non-Stick Cookware Set (10 Pieces)</h3>
                     <p class="rating">★★★★☆ <span>(1,932 reviews)</span></p>
@@ -238,8 +282,12 @@
                 </div>
             </div>
             <!-- Product 12 -->
-            <div class="product" data-category="home" data-price="45.00" data-tags="new">
-                <div class="product-image">☕</div>
+            <div class="product" data-id="coffee-maker" data-category="home" data-price="45.00" data-tags="new" data-image="images/coffee-maker.jpg" data-emoji="☕">
+                <div class="product-image">
+                    <span class="emoji">☕</span>
+                    <!-- Put a photo named coffee-maker.jpg in the images folder and it shows here -->
+                    <img src="images/coffee-maker.jpg" alt="Programmable Coffee Maker (12 Cups)" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Programmable Coffee Maker (12 Cups)</h3>
                     <p class="rating">★★★★☆ <span>(987 reviews)</span></p>
@@ -251,8 +299,12 @@
                 </div>
             </div>
             <!-- Product 13 -->
-            <div class="product" data-category="sports" data-price="19.99" data-tags="bestseller">
-                <div class="product-image">⚽</div>
+            <div class="product" data-id="football" data-category="sports" data-price="19.99" data-tags="bestseller" data-image="images/football.jpg" data-emoji="⚽">
+                <div class="product-image">
+                    <span class="emoji">⚽</span>
+                    <!-- Put a photo named football.jpg in the images folder and it shows here -->
+                    <img src="images/football.jpg" alt="Professional Football (Size 5)" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Professional Football (Size 5)</h3>
                     <p class="rating">★★★★☆ <span>(741 reviews)</span></p>
@@ -264,8 +316,12 @@
                 </div>
             </div>
             <!-- Product 14 -->
-            <div class="product" data-category="sports" data-price="34.99" data-tags="deals">
-                <div class="product-image">🏸</div>
+            <div class="product" data-id="badminton-set" data-category="sports" data-price="34.99" data-tags="deals" data-image="images/badminton-set.jpg" data-emoji="🏸">
+                <div class="product-image">
+                    <span class="emoji">🏸</span>
+                    <!-- Put a photo named badminton-set.jpg in the images folder and it shows here -->
+                    <img src="images/badminton-set.jpg" alt="Badminton Racket Set with Shuttlecocks" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Badminton Racket Set with Shuttlecocks</h3>
                     <p class="rating">★★★★☆ <span>(566 reviews)</span></p>
@@ -277,8 +333,12 @@
                 </div>
             </div>
             <!-- Product 15 -->
-            <div class="product" data-category="toys" data-price="14.99" data-tags="bestseller">
-                <div class="product-image">🧸</div>
+            <div class="product" data-id="teddy-bear" data-category="toys" data-price="14.99" data-tags="bestseller" data-image="images/teddy-bear.jpg" data-emoji="🧸">
+                <div class="product-image">
+                    <span class="emoji">🧸</span>
+                    <!-- Put a photo named teddy-bear.jpg in the images folder and it shows here -->
+                    <img src="images/teddy-bear.jpg" alt="Soft Plush Teddy Bear (18 inch)" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Soft Plush Teddy Bear (18 inch)</h3>
                     <p class="rating">★★★★★ <span>(2,654 reviews)</span></p>
@@ -290,8 +350,12 @@
                 </div>
             </div>
             <!-- Product 16 -->
-            <div class="product" data-category="toys" data-price="29.99" data-tags="new">
-                <div class="product-image">🧱</div>
+            <div class="product" data-id="building-blocks" data-category="toys" data-price="29.99" data-tags="new" data-image="images/building-blocks.jpg" data-emoji="🧱">
+                <div class="product-image">
+                    <span class="emoji">🧱</span>
+                    <!-- Put a photo named building-blocks.jpg in the images folder and it shows here -->
+                    <img src="images/building-blocks.jpg" alt="Creative Building Blocks Set (500 Pieces)" onload="this.parentElement.classList.add('has-photo')">
+                </div>
                 <div class="product-details">
                     <h3>Creative Building Blocks Set (500 Pieces)</h3>
                     <p class="rating">★★★★★ <span>(1,213 reviews)</span></p>

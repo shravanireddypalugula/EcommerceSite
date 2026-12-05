@@ -3,7 +3,7 @@
 // This file adds the "real website" behaviour:
 //   1. Category, deals and search filters on the home page
 //   2. Price filter checkboxes
-//   3. Cart counter (remembered with localStorage)
+//   3. Shopping cart (items remembered with localStorage) + cart page
 //   4. Sign in / create account / sign out (a practice demo only)
 //   5. Contact form
 // localStorage = a small storage box in the browser that keeps data
@@ -44,6 +44,54 @@ function removeSaved(key) {
 }
 
 // =====================================================================
+// CART HELPERS
+// The cart is saved as a list of items, for example:
+// [ { id: "smartphone-x12", name: "...", price: 299.99, image: "images/...", emoji: "📱", qty: 2 } ]
+// localStorage can only store text, so JSON.stringify turns the list into text
+// and JSON.parse turns it back into a list.
+// =====================================================================
+function getCart() {
+    try {
+        return JSON.parse(getSaved("shopnestCartItems", "[]"));
+    } catch (e) {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    save("shopnestCartItems", JSON.stringify(cart));
+}
+
+function cartItemCount() {
+    let count = 0;
+    getCart().forEach((item) => (count = count + item.qty));
+    return count;
+}
+
+function addToCart(product) {
+    const cart = getCart();
+    const existing = cart.find((item) => item.id === product.dataset.id);
+    if (existing) {
+        existing.qty = existing.qty + 1;          // already in cart - add one more
+    } else {
+        cart.push({
+            id: product.dataset.id,
+            name: product.querySelector("h3").textContent,
+            price: Number(product.dataset.price),
+            image: product.dataset.image,
+            emoji: product.dataset.emoji,
+            qty: 1
+        });
+    }
+    saveCart(cart);
+    updateHeader();
+}
+
+function money(amount) {
+    return "$" + amount.toFixed(2);
+}
+
+// =====================================================================
 // HEADER: greeting and cart count (runs on every page)
 // =====================================================================
 function updateHeader() {
@@ -55,17 +103,8 @@ function updateHeader() {
 
     const cartCount = document.getElementById("cart-count");
     if (cartCount) {
-        cartCount.textContent = getSaved("shopnestCart", "0");
+        cartCount.textContent = cartItemCount();
     }
-}
-
-const cartButton = document.getElementById("cart-button");
-if (cartButton) {
-    cartButton.addEventListener("click", function (event) {
-        event.preventDefault();
-        const count = getSaved("shopnestCart", "0");
-        showToast("🛒 You have " + count + " item(s) in your cart");
-    });
 }
 
 // =====================================================================
@@ -170,23 +209,17 @@ if (products.length > 0) {
     // ----- Add to Cart and Buy Now buttons -----
     document.querySelectorAll(".add-to-cart").forEach(function (button) {
         button.addEventListener("click", function () {
-            const count = Number(getSaved("shopnestCart", "0")) + 1;
-            save("shopnestCart", String(count));
-            updateHeader();
-            const name = button.closest(".product").querySelector("h3").textContent;
-            showToast("✅ Added to cart: " + name);
+            const product = button.closest(".product");
+            addToCart(product);
+            showToast("✅ Added to cart: " + product.querySelector("h3").textContent);
         });
     });
 
+    // Buy Now = add to cart and go straight to the cart page
     document.querySelectorAll(".buy-now").forEach(function (button) {
         button.addEventListener("click", function () {
-            if (!getSaved("shopnestUser", "")) {
-                showToast("🔒 Please sign in to buy");
-                setTimeout(() => (window.location.href = "login.html"), 1200);
-            } else {
-                const name = button.closest(".product").querySelector("h3").textContent;
-                showToast("🎉 Order placed for: " + name);
-            }
+            addToCart(button.closest(".product"));
+            window.location.href = "cart.html";
         });
     });
 }
@@ -304,6 +337,108 @@ if (contactForm) {
             email + " within 24 hours.";
         success.classList.remove("hidden");
     });
+}
+
+// =====================================================================
+// CART PAGE
+// =====================================================================
+const cartItemsBox = document.getElementById("cart-items");
+
+if (cartItemsBox) {
+    function renderCart() {
+        const cart = getCart();
+        const summary = document.getElementById("cart-summary");
+        const empty = document.getElementById("cart-empty");
+
+        if (cart.length === 0) {
+            cartItemsBox.innerHTML = "";
+            summary.style.display = "none";
+            empty.style.display = "block";
+            document.getElementById("cart-subtitle").textContent = "";
+            updateHeader();
+            return;
+        }
+
+        summary.style.display = "block";
+        empty.style.display = "none";
+
+        // Build one row of HTML for every item in the cart
+        let rows = "";
+        let subtotal = 0;
+        cart.forEach(function (item, index) {
+            const itemTotal = item.price * item.qty;
+            subtotal = subtotal + itemTotal;
+            rows +=
+                '<div class="cart-item">' +
+                '  <div class="product-image cart-image">' +
+                '    <span class="emoji">' + item.emoji + '</span>' +
+                '    <img src="' + item.image + '" alt="" onload="this.parentElement.classList.add(\'has-photo\')">' +
+                '  </div>' +
+                '  <div class="cart-item-details">' +
+                '    <h3>' + item.name + '</h3>' +
+                '    <p class="in-stock">In stock</p>' +
+                '    <p>' + money(item.price) + ' each</p>' +
+                '    <div class="qty">' +
+                '      <button class="qty-btn" data-index="' + index + '" data-change="-1">−</button>' +
+                '      <span>' + item.qty + '</span>' +
+                '      <button class="qty-btn" data-index="' + index + '" data-change="1">+</button>' +
+                '      <button class="remove-btn" data-index="' + index + '">Remove</button>' +
+                '    </div>' +
+                '  </div>' +
+                '  <div class="cart-item-price">' + money(itemTotal) + '</div>' +
+                '</div>';
+        });
+        cartItemsBox.innerHTML = rows;
+
+        const tax = subtotal * 0.08;
+        document.getElementById("summary-count").textContent = cartItemCount();
+        document.getElementById("summary-subtotal").textContent = money(subtotal);
+        document.getElementById("summary-tax").textContent = money(tax);
+        document.getElementById("summary-total").textContent = money(subtotal + tax);
+        document.getElementById("cart-subtitle").textContent =
+            cartItemCount() + " item(s) in your cart";
+        updateHeader();
+    }
+
+    // One click listener for all the + / − / Remove buttons
+    cartItemsBox.addEventListener("click", function (event) {
+        const button = event.target;
+        const cart = getCart();
+        const index = Number(button.dataset.index);
+
+        if (button.classList.contains("qty-btn")) {
+            cart[index].qty = cart[index].qty + Number(button.dataset.change);
+            if (cart[index].qty <= 0) cart.splice(index, 1);   // 0 = remove it
+            saveCart(cart);
+            renderCart();
+        } else if (button.classList.contains("remove-btn")) {
+            showToast("🗑️ Removed: " + cart[index].name);
+            cart.splice(index, 1);
+            saveCart(cart);
+            renderCart();
+        }
+    });
+
+    document.getElementById("checkout").addEventListener("click", function () {
+        if (!getSaved("shopnestUser", "")) {
+            showToast("🔒 Please sign in to checkout");
+            setTimeout(() => (window.location.href = "login.html"), 1200);
+            return;
+        }
+        const total = document.getElementById("summary-total").textContent;
+        const orderNumber = Math.floor(100000 + Math.random() * 900000);
+        saveCart([]);                     // empty the cart after ordering
+        renderCart();
+        document.getElementById("cart-empty").style.display = "none";
+        const success = document.getElementById("order-success");
+        success.innerHTML = "🎉 <strong>Order placed, thank you " + getSaved("shopnestUser", "") +
+            "!</strong><br>Order #" + orderNumber + " · Total " + total +
+            "<br>Estimated delivery: 3–5 business days.<br><br>" +
+            '<a href="index.html" class="btn">Continue shopping</a>';
+        success.classList.remove("hidden");
+    });
+
+    renderCart();
 }
 
 // Run on every page
