@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - ShopNest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">Shop<span>Nest</span></a>
+        </div>
+
+        <!-- Search: sends the words to index.html?search=... -->
+        <form class="search-bar" action="index.html" method="get">
+            <select name="category">
+                <option value="">All</option>
+                <option value="mobiles">Mobiles</option>
+                <option value="laptops">Laptops</option>
+                <option value="headphones">Headphones</option>
+                <option value="fashion">Fashion</option>
+                <option value="books">Books</option>
+                <option value="home">Home & Kitchen</option>
+                <option value="sports">Sports</option>
+                <option value="toys">Toys</option>
+            </select>
+            <input type="text" name="search" placeholder="Search for products...">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="header-right">
+            <a href="login.html" class="header-link" id="account-link">
+                <small id="greeting">Hello, Sign in</small>
+                <strong>Account</strong>
+            </a>
+            <a href="contact.html" class="header-link">
+                <small>Returns</small>
+                <strong>&amp; Orders</strong>
+            </a>
+            <a href="#" class="cart" id="cart-button">
+                🛒 <span class="cart-count" id="cart-count">0</span> Cart
+            </a>
+        </div>
+    </header>
+
+    <!-- Navigation bar under the header -->
+    <nav class="navbar">
+        <a href="index.html">All Products</a>
+        <a href="index.html?tag=deals" data-tag-link="deals">Today's Deals</a>
+        <a href="index.html?tag=bestseller" data-tag-link="bestseller">Best Sellers</a>
+        <a href="index.html?tag=new" data-tag-link="new">New Releases</a>
+        <a href="contact.html" class="active">Customer Service</a>
+        <a href="about.html">About Us</a>
+    </nav>
+
+    <!-- ===================== CONTACT US ===================== -->
+    <div class="page">
+        <h1>Contact Us</h1>
+        <p class="page-intro">We're here to help with orders, returns, payments or anything else.</p>
+
+        <div class="contact-cards">
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h3>Call Us</h3>
+                <p><a href="tel:+18005550123">1-800-555-0123</a></p>
+                <p class="muted">Toll-free, 24/7</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">✉️</div>
+                <h3>Email Us</h3>
+                <p><a href="mailto:support@shopnest.example">support@shopnest.example</a></p>
+                <p class="muted">Reply within 24 hours</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3>Visit Us</h3>
+                <p>ShopNest Inc.<br>123 Market Street, Suite 400<br>Pittsburgh, PA 15222, USA</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🕘</div>
+                <h3>Office Hours</h3>
+                <p>Mon – Fri: 9:00 AM – 6:00 PM<br>Sat: 10:00 AM – 4:00 PM<br>Sun: Closed</p>
+            </div>
+        </div>
+
+        <div class="contact-layout">
+            <div class="form-box form-wide">
+                <h2>Send us a message</h2>
+                <form id="contact-form" novalidate>
+                    <label for="c-name">Name</label>
+                    <input type="text" id="c-name" placeholder="Your name">
+
+                    <label for="c-email">Email</label>
+                    <input type="email" id="c-email" placeholder="you@example.com">
+
+                    <label for="c-topic">Topic</label>
+                    <select id="c-topic">
+                        <option>Order status</option>
+                        <option>Returns &amp; refunds</option>
+                        <option>Payment issue</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label for="c-message">Message</label>
+                    <textarea id="c-message" rows="5" placeholder="How can we help?"></textarea>
+
+                    <p class="form-error" id="contact-error"></p>
+                    <button type="submit" class="btn btn-full">Send message</button>
+                </form>
+                <p class="form-success hidden" id="contact-success"></p>
+            </div>
+
+            <div class="faq">
+                <h2>Frequently Asked Questions</h2>
+                <details>
+                    <summary>How do I track my order?</summary>
+                    <p>Go to Your Account → Your Orders and click "Track package".</p>
+                </details>
+                <details>
+                    <summary>What is the return policy?</summary>
+                    <p>Most items can be returned within 30 days of delivery for a full refund.</p>
+                </details>
+                <details>
+                    <summary>How long does delivery take?</summary>
+                    <p>Standard delivery takes 2–5 business days. Many items arrive the next day.</p>
+                </details>
+                <details>
+                    <summary>Which payment methods do you accept?</summary>
+                    <p>Credit and debit cards, net banking, UPI and gift cards.</p>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <a href="#" class="back-to-top">Back to top</a>
+
+        <div class="footer-links">
+            <div>
+                <h4>Get to Know Us</h4>
+                <a href="about.html">About Us</a>
+                <a href="about.html#careers">Careers</a>
+                <a href="about.html#press">Press Releases</a>
+            </div>
+            <div>
+                <h4>Shop with Us</h4>
+                <a href="index.html?tag=deals">Today's Deals</a>
+                <a href="index.html?tag=bestseller">Best Sellers</a>
+                <a href="index.html?tag=new">New Releases</a>
+            </div>
+            <div>
+                <h4>Let Us Help You</h4>
+                <a href="login.html">Your Account</a>
+                <a href="contact.html">Returns Centre</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <h4>Connect with Us</h4>
+                <!-- target="_blank" opens the link in a new tab -->
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">📷 Instagram</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener">📘 Facebook</a>
+                <a href="https://x.com/" target="_blank" rel="noopener">🐦 Twitter / X</a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 ShopNest. All rights reserved.</p>
+            <p>Designed by Shravani Reddy</p>
+        </div>
+    </footer>
+
+    <!-- Small pop-up message (used for "Added to cart" etc.) -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

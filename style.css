@@ -1,0 +1,634 @@
+/* ===================== GENERAL ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef1f4;
+    color: #222;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #ffc93c;
+    color: #222;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.btn:hover {
+    background-color: #f5b800;
+}
+
+.btn-buy {
+    background-color: #ff8a3d;
+}
+
+.btn-buy:hover {
+    background-color: #f06d14;
+}
+
+/* ===================== HEADER ===================== */
+.header {
+    background-color: #1b2a41;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 24px;
+}
+
+.logo a {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ffc93c;
+}
+
+.search-bar {
+    flex: 1;                 /* search bar takes up the remaining space */
+    display: flex;
+}
+
+.search-bar select {
+    padding: 10px;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    background-color: #e6e6e6;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    font-size: 15px;
+}
+
+.search-bar button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 0 6px 6px 0;
+    background-color: #ffc93c;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-link {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    line-height: 1.2;
+}
+
+.header-link small {
+    font-size: 12px;
+    color: #ccc;
+}
+
+.cart {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.cart-count {
+    background-color: #ffc93c;
+    color: #222;
+    border-radius: 50%;
+    padding: 1px 7px;
+    font-size: 13px;
+}
+
+.header-link:hover,
+.cart:hover {
+    outline: 1px solid white;
+    outline-offset: 4px;
+}
+
+/* ===================== NAV BAR ===================== */
+.navbar {
+    background-color: #2c3e5c;
+    padding: 9px 24px;
+    display: flex;
+    gap: 24px;
+}
+
+.navbar a {
+    color: white;
+    font-size: 14px;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+/* ===================== MAIN LAYOUT ===================== */
+.container {
+    display: flex;
+    gap: 20px;
+    padding: 20px 24px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background-color: white;
+    padding: 18px;
+    border-radius: 8px;
+    align-self: flex-start;  /* sidebar only as tall as its content */
+}
+
+.sidebar h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 7px 0;
+    font-size: 14px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.sidebar li a:hover {
+    color: #e86a17;
+}
+
+/* Main content */
+.content {
+    flex: 1;
+}
+
+.banner {
+    background: linear-gradient(to right, #1b2a41, #3f6fb5);
+    color: white;
+    padding: 35px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.banner h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.banner p {
+    margin-bottom: 18px;
+}
+
+.section-title {
+    margin-bottom: 15px;
+}
+
+/* Product card: image on the left, details on the right */
+.product {
+    display: flex;
+    gap: 25px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.product:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.product-image {
+    width: 170px;
+    height: 170px;
+    background-color: #f5f7fa;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    flex-shrink: 0;
+}
+
+.product-details h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.product-details h3:hover {
+    color: #e86a17;
+    cursor: pointer;
+}
+
+.rating {
+    color: #f5a300;
+    margin-bottom: 6px;
+}
+
+.rating span {
+    color: #3f6fb5;
+    font-size: 13px;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.price del {
+    font-size: 14px;
+    color: #888;
+    font-weight: normal;
+}
+
+.discount {
+    font-size: 14px;
+    color: #c0392b;
+}
+
+.description {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.delivery {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* ===================== FOOTER ===================== */
+.footer {
+    background-color: #1b2a41;
+    color: white;
+    margin-top: 20px;
+}
+
+.back-to-top {
+    display: block;
+    background-color: #2c3e5c;
+    text-align: center;
+    padding: 14px;
+    font-size: 14px;
+}
+
+.back-to-top:hover {
+    background-color: #3a5075;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: space-around;
+    padding: 35px 24px;
+}
+
+.footer-links h4 {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    display: block;
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 8px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    color: white;
+}
+
+.copyright {
+    background-color: #131e2f;
+    text-align: center;
+    padding: 16px;
+    font-size: 13px;
+    color: #bbb;
+    line-height: 1.7;
+}
+
+/* =====================================================================
+   NEW STYLES: active links, filters, toast, login, contact, about pages
+   ===================================================================== */
+
+/* Highlight the link for the page / category you are on */
+.navbar a.active {
+    color: #ffc93c;
+    font-weight: bold;
+}
+
+.sidebar li a.active {
+    color: #e86a17;
+    font-weight: bold;
+}
+
+.result-count {
+    color: #666;
+    font-size: 14px;
+    margin: -8px 0 15px;
+}
+
+.no-results {
+    display: none;
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.no-results p {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* Pop-up message */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background-color: #1b2a41;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 100;
+    max-width: 90%;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===================== FORMS (login, contact) ===================== */
+.page-center {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    min-height: 60vh;
+}
+
+.form-box {
+    background-color: white;
+    width: 380px;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    align-self: flex-start;
+}
+
+.form-wide {
+    width: auto;
+    flex: 1;
+}
+
+.form-box h2 {
+    margin-bottom: 18px;
+}
+
+.form-box label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 12px 0 5px;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.form-box input:focus,
+.form-box select:focus,
+.form-box textarea:focus {
+    outline: none;
+    border-color: #e86a17;
+    box-shadow: 0 0 0 3px rgba(232, 106, 23, 0.2);
+}
+
+.form-box .remember {
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-box .remember input {
+    width: auto;
+}
+
+.btn-full {
+    display: block;
+    width: 100%;
+    margin: 15px 0 0;
+    text-align: center;
+    border-radius: 8px;
+    padding: 11px;
+}
+
+.btn-light {
+    background-color: #eef1f4;
+    border: 1px solid #ccc;
+}
+
+.btn-light:hover {
+    background-color: #e0e4e8;
+}
+
+.form-error {
+    color: #c0392b;
+    font-size: 14px;
+    min-height: 18px;
+    margin-top: 10px;
+}
+
+.form-success {
+    background-color: #e8f6ec;
+    color: #1e7b3a;
+    padding: 16px;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.small-text {
+    font-size: 12px;
+    color: #555;
+    margin-top: 15px;
+}
+
+.small-text a {
+    color: #3f6fb5;
+}
+
+.divider {
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    line-height: 0.1em;
+    margin: 25px 0 10px;
+    font-size: 13px;
+    color: #777;
+}
+
+.divider span {
+    background: white;
+    padding: 0 10px;
+}
+
+.account-menu {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.account-menu li {
+    padding: 12px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+/* ===================== CONTACT + ABOUT PAGES ===================== */
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 24px;
+}
+
+.page h1 {
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.page-intro {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);   /* 4 equal columns */
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.contact-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 10px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.contact-card a {
+    color: #3f6fb5;
+}
+
+.contact-icon {
+    font-size: 36px;
+    margin-bottom: 6px;
+}
+
+.muted {
+    color: #777;
+    font-size: 13px;
+}
+
+.contact-layout {
+    display: flex;
+    gap: 20px;
+}
+
+.faq {
+    flex: 1;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    align-self: flex-start;
+}
+
+.faq h2 {
+    margin-bottom: 15px;
+}
+
+.faq details {
+    border-bottom: 1px solid #eee;
+    padding: 12px 0;
+}
+
+.faq summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.faq details p {
+    margin-top: 8px;
+    color: #555;
+}
+
+.about-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    line-height: 1.7;
+}
+
+.about-section h2 {
+    margin-bottom: 8px;
+}
+
+.about-section a {
+    color: #3f6fb5;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.stats div {
+    background: linear-gradient(to right, #1b2a41, #3f6fb5);
+    color: white;
+    padding: 22px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stats strong {
+    display: block;
+    font-size: 28px;
+}

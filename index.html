@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopNest - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">Shop<span>Nest</span></a>
+        </div>
+
+        <!-- Search: sends the words to index.html?search=... -->
+        <form class="search-bar" action="index.html" method="get">
+            <select name="category">
+                <option value="">All</option>
+                <option value="mobiles">Mobiles</option>
+                <option value="laptops">Laptops</option>
+                <option value="headphones">Headphones</option>
+                <option value="fashion">Fashion</option>
+                <option value="books">Books</option>
+                <option value="home">Home & Kitchen</option>
+                <option value="sports">Sports</option>
+                <option value="toys">Toys</option>
+            </select>
+            <input type="text" name="search" placeholder="Search for products...">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="header-right">
+            <a href="login.html" class="header-link" id="account-link">
+                <small id="greeting">Hello, Sign in</small>
+                <strong>Account</strong>
+            </a>
+            <a href="contact.html" class="header-link">
+                <small>Returns</small>
+                <strong>&amp; Orders</strong>
+            </a>
+            <a href="#" class="cart" id="cart-button">
+                🛒 <span class="cart-count" id="cart-count">0</span> Cart
+            </a>
+        </div>
+    </header>
+
+    <!-- Navigation bar under the header -->
+    <nav class="navbar">
+        <a href="index.html" class="active">All Products</a>
+        <a href="index.html?tag=deals" data-tag-link="deals">Today's Deals</a>
+        <a href="index.html?tag=bestseller" data-tag-link="bestseller">Best Sellers</a>
+        <a href="index.html?tag=new" data-tag-link="new">New Releases</a>
+        <a href="contact.html">Customer Service</a>
+        <a href="about.html">About Us</a>
+    </nav>
+
+    <!-- ===================== MAIN AREA ===================== -->
+    <div class="container">
+
+        <!-- Left sidebar: categories and price filters -->
+        <aside class="sidebar">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="index.html" data-category-link="">🛍️ All Products</a></li>
+                <li><a href="index.html?category=mobiles" data-category-link="mobiles">📱 Mobiles</a></li>
+                <li><a href="index.html?category=laptops" data-category-link="laptops">💻 Laptops</a></li>
+                <li><a href="index.html?category=headphones" data-category-link="headphones">🎧 Headphones</a></li>
+                <li><a href="index.html?category=fashion" data-category-link="fashion">👕 Fashion</a></li>
+                <li><a href="index.html?category=books" data-category-link="books">📚 Books</a></li>
+                <li><a href="index.html?category=home" data-category-link="home">🏠 Home &amp; Kitchen</a></li>
+                <li><a href="index.html?category=sports" data-category-link="sports">⚽ Sports</a></li>
+                <li><a href="index.html?category=toys" data-category-link="toys">🧸 Toys</a></li>
+            </ul>
+
+            <h3>Price</h3>
+            <ul class="filters">
+                <li><label><input type="checkbox" class="price-filter" data-min="0" data-max="25"> Under $25</label></li>
+                <li><label><input type="checkbox" class="price-filter" data-min="25" data-max="100"> $25 to $100</label></li>
+                <li><label><input type="checkbox" class="price-filter" data-min="100" data-max="500"> $100 to $500</label></li>
+                <li><label><input type="checkbox" class="price-filter" data-min="500" data-max="100000"> Over $500</label></li>
+            </ul>
+        </aside>
+
+        <!-- Right side: products -->
+        <main class="content">
+            <div class="banner" id="banner">
+                <h1>Big Holiday Sale</h1>
+                <p>Up to 50% off on electronics, fashion and more</p>
+                <a href="index.html?tag=deals" class="btn">Shop Now</a>
+            </div>
+
+            <h2 class="section-title" id="section-title">All Products</h2>
+            <p class="result-count" id="result-count"></p>
+
+            <!-- Product 1 -->
+            <div class="product" data-category="mobiles" data-price="299.99" data-tags="deals bestseller">
+                <div class="product-image">📱</div>
+                <div class="product-details">
+                    <h3>Smartphone X12 (128 GB, Midnight Blue)</h3>
+                    <p class="rating">★★★★☆ <span>(2,341 reviews)</span></p>
+                    <p class="price">$299.99 <del>$399.99</del> <span class="discount">25% off</span></p>
+                    <p class="description">6.5-inch display, 48 MP camera, all-day battery and fast charging.</p>
+                    <p class="delivery">FREE delivery by <strong>Friday</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="product" data-category="mobiles" data-price="549.00" data-tags="new">
+                <div class="product-image">📲</div>
+                <div class="product-details">
+                    <h3>Nova 5G Phone (256 GB, Silver)</h3>
+                    <p class="rating">★★★★★ <span>(812 reviews)</span></p>
+                    <p class="price">$549.00 <del>$599.00</del> <span class="discount">8% off</span></p>
+                    <p class="description">5G ready, 120 Hz AMOLED screen, triple camera with night mode.</p>
+                    <p class="delivery">FREE delivery by <strong>Tomorrow</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="product" data-category="laptops" data-price="849.00" data-tags="bestseller">
+                <div class="product-image">💻</div>
+                <div class="product-details">
+                    <h3>UltraBook Pro 14" Laptop (16 GB RAM, 512 GB SSD)</h3>
+                    <p class="rating">★★★★★ <span>(1,087 reviews)</span></p>
+                    <p class="price">$849.00 <del>$999.00</del> <span class="discount">15% off</span></p>
+                    <p class="description">Lightweight aluminium body, backlit keyboard, 10-hour battery life.</p>
+                    <p class="delivery">FREE delivery by <strong>Monday</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 4 -->
+            <div class="product" data-category="laptops" data-price="1199.00" data-tags="deals">
+                <div class="product-image">🖥️</div>
+                <div class="product-details">
+                    <h3>Gaming Laptop G15 (RTX Graphics, 1 TB SSD)</h3>
+                    <p class="rating">★★★★☆ <span>(634 reviews)</span></p>
+                    <p class="price">$1,199.00 <del>$1,599.00</del> <span class="discount">25% off</span></p>
+                    <p class="description">15.6-inch 144 Hz display, high-performance graphics, RGB keyboard.</p>
+                    <p class="delivery">FREE delivery by <strong>Wednesday</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 5 -->
+            <div class="product" data-category="headphones" data-price="79.99" data-tags="deals bestseller">
+                <div class="product-image">🎧</div>
+                <div class="product-details">
+                    <h3>Wireless Noise-Cancelling Headphones</h3>
+                    <p class="rating">★★★★☆ <span>(5,912 reviews)</span></p>
+                    <p class="price">$79.99 <del>$129.99</del> <span class="discount">38% off</span></p>
+                    <p class="description">Active noise cancellation, 30-hour battery, soft memory-foam ear cups.</p>
+                    <p class="delivery">FREE delivery by <strong>Tomorrow</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 6 -->
+            <div class="product" data-category="headphones" data-price="39.99" data-tags="new">
+                <div class="product-image">🎵</div>
+                <div class="product-details">
+                    <h3>True Wireless Earbuds with Charging Case</h3>
+                    <p class="rating">★★★★☆ <span>(3,205 reviews)</span></p>
+                    <p class="price">$39.99 <del>$59.99</del> <span class="discount">33% off</span></p>
+                    <p class="description">Sweat-resistant, touch controls, 24 hours of playback with the case.</p>
+                    <p class="delivery">FREE delivery by <strong>Thursday</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 7 -->
+            <div class="product" data-category="fashion" data-price="24.99" data-tags="bestseller">
+                <div class="product-image">👔</div>
+                <div class="product-details">
+                    <h3>Men's Slim Fit Cotton Shirt</h3>
+                    <p class="rating">★★★★☆ <span>(1,450 reviews)</span></p>
+                    <p class="price">$24.99 <del>$34.99</del> <span class="discount">29% off</span></p>
+                    <p class="description">Breathable 100% cotton, wrinkle-resistant, available in 6 colors.</p>
+                    <p class="delivery">FREE delivery by <strong>Friday</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 8 -->
+            <div class="product" data-category="fashion" data-price="59.99" data-tags="deals">
+                <div class="product-image">👟</div>
+                <div class="product-details">
+                    <h3>Women's Lightweight Running Shoes</h3>
+                    <p class="rating">★★★★★ <span>(2,078 reviews)</span></p>
+                    <p class="price">$59.99 <del>$89.99</del> <span class="discount">33% off</span></p>
+                    <p class="description">Cushioned sole, breathable mesh upper, great for daily runs.</p>
+                    <p class="delivery">FREE delivery by <strong>Monday</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 9 -->
+            <div class="product" data-category="books" data-price="34.99" data-tags="bestseller">
+                <div class="product-image">📘</div>
+                <div class="product-details">
+                    <h3>Head First Java (3rd Edition)</h3>
+                    <p class="rating">★★★★★ <span>(4,512 reviews)</span></p>
+                    <p class="price">$34.99 <del>$44.99</del> <span class="discount">22% off</span></p>
+                    <p class="description">A brain-friendly guide to learning Java, packed with puzzles and pictures.</p>
+                    <p class="delivery">FREE delivery by <strong>Tomorrow</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 10 -->
+            <div class="product" data-category="books" data-price="29.99" data-tags="new">
+                <div class="product-image">📗</div>
+                <div class="product-details">
+                    <h3>Clean Code: A Handbook of Agile Software</h3>
+                    <p class="rating">★★★★★ <span>(3,876 reviews)</span></p>
+                    <p class="price">$29.99 <del>$39.99</del> <span class="discount">25% off</span></p>
+                    <p class="description">Learn to write code that is easy to read, test and maintain.</p>
+                    <p class="delivery">FREE delivery by <strong>Thursday</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 11 -->
+            <div class="product" data-category="home" data-price="69.99" data-tags="deals">
+                <div class="product-image">🍳</div>
+                <div class="product-details">
+                    <h3>Non-Stick Cookware Set (10 Pieces)</h3>
+                    <p class="rating">★★★★☆ <span>(1,932 reviews)</span></p>
+                    <p class="price">$69.99 <del>$109.99</del> <span class="discount">36% off</span></p>
+                    <p class="description">Scratch-resistant coating, works on gas and induction stoves.</p>
+                    <p class="delivery">FREE delivery by <strong>Wednesday</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 12 -->
+            <div class="product" data-category="home" data-price="45.00" data-tags="new">
+                <div class="product-image">☕</div>
+                <div class="product-details">
+                    <h3>Programmable Coffee Maker (12 Cups)</h3>
+                    <p class="rating">★★★★☆ <span>(987 reviews)</span></p>
+                    <p class="price">$45.00 <del>$60.00</del> <span class="discount">25% off</span></p>
+                    <p class="description">Set a timer the night before and wake up to fresh coffee.</p>
+                    <p class="delivery">FREE delivery by <strong>Friday</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 13 -->
+            <div class="product" data-category="sports" data-price="19.99" data-tags="bestseller">
+                <div class="product-image">⚽</div>
+                <div class="product-details">
+                    <h3>Professional Football (Size 5)</h3>
+                    <p class="rating">★★★★☆ <span>(741 reviews)</span></p>
+                    <p class="price">$19.99 <del>$24.99</del> <span class="discount">20% off</span></p>
+                    <p class="description">Durable stitched cover, ideal for training and matches.</p>
+                    <p class="delivery">FREE delivery by <strong>Tomorrow</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 14 -->
+            <div class="product" data-category="sports" data-price="34.99" data-tags="deals">
+                <div class="product-image">🏸</div>
+                <div class="product-details">
+                    <h3>Badminton Racket Set with Shuttlecocks</h3>
+                    <p class="rating">★★★★☆ <span>(566 reviews)</span></p>
+                    <p class="price">$34.99 <del>$54.99</del> <span class="discount">36% off</span></p>
+                    <p class="description">2 lightweight rackets, 3 shuttlecocks and a carry bag.</p>
+                    <p class="delivery">FREE delivery by <strong>Monday</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 15 -->
+            <div class="product" data-category="toys" data-price="14.99" data-tags="bestseller">
+                <div class="product-image">🧸</div>
+                <div class="product-details">
+                    <h3>Soft Plush Teddy Bear (18 inch)</h3>
+                    <p class="rating">★★★★★ <span>(2,654 reviews)</span></p>
+                    <p class="price">$14.99 <del>$19.99</del> <span class="discount">25% off</span></p>
+                    <p class="description">Super-soft, child-safe materials, the perfect gift for kids.</p>
+                    <p class="delivery">FREE delivery by <strong>Thursday</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+            <!-- Product 16 -->
+            <div class="product" data-category="toys" data-price="29.99" data-tags="new">
+                <div class="product-image">🧱</div>
+                <div class="product-details">
+                    <h3>Creative Building Blocks Set (500 Pieces)</h3>
+                    <p class="rating">★★★★★ <span>(1,213 reviews)</span></p>
+                    <p class="price">$29.99 <del>$39.99</del> <span class="discount">25% off</span></p>
+                    <p class="description">Build houses, cars and robots. Encourages creativity in kids 6+.</p>
+                    <p class="delivery">FREE delivery by <strong>Friday</strong></p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn btn-buy buy-now">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Shown only when no product matches -->
+            <div class="no-results" id="no-results">
+                <p>😕 No products found.</p>
+                <a href="index.html" class="btn">See all products</a>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <a href="#" class="back-to-top">Back to top</a>
+
+        <div class="footer-links">
+            <div>
+                <h4>Get to Know Us</h4>
+                <a href="about.html">About Us</a>
+                <a href="about.html#careers">Careers</a>
+                <a href="about.html#press">Press Releases</a>
+            </div>
+            <div>
+                <h4>Shop with Us</h4>
+                <a href="index.html?tag=deals">Today's Deals</a>
+                <a href="index.html?tag=bestseller">Best Sellers</a>
+                <a href="index.html?tag=new">New Releases</a>
+            </div>
+            <div>
+                <h4>Let Us Help You</h4>
+                <a href="login.html">Your Account</a>
+                <a href="contact.html">Returns Centre</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <h4>Connect with Us</h4>
+                <!-- target="_blank" opens the link in a new tab -->
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">📷 Instagram</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener">📘 Facebook</a>
+                <a href="https://x.com/" target="_blank" rel="noopener">🐦 Twitter / X</a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 ShopNest. All rights reserved.</p>
+            <p>Designed by Shravani Reddy</p>
+        </div>
+    </footer>
+
+    <!-- Small pop-up message (used for "Added to cart" etc.) -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
